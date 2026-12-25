@@ -11,28 +11,6 @@ const button =
 const statusMessage =
     document.getElementById("status");
 
-const counter =
-    document.getElementById("download-count");
-
-// Retrieve the current download count.
-async function updateCounter() {
-    try {
-        const response = await fetch(`${API}/count`);
-
-        if (!response.ok) {
-            throw new Error("Counter unavailable.");
-        }
-
-        const data = await response.json();
-
-        counter.textContent =
-            Number(data.count).toLocaleString();
-
-    } catch (error) {
-        console.error("Could not load download count.");
-    }
-}
-
 // Handle form submission.
 form.addEventListener("submit", async (event) => {
 
@@ -124,8 +102,6 @@ form.addEventListener("submit", async (event) => {
 
         form.reset();
 
-        await updateCounter();
-
     } catch (error) {
 
         statusMessage.textContent = error.message;
@@ -145,23 +121,3 @@ form.addEventListener("submit", async (event) => {
 });
 
 button.disabled = false;
-
-// Initial count.
-updateCounter();
-
-// Update the count every 60 seconds.
-setInterval(() => {
-    if (!document.hidden) {
-        updateCounter();
-    }
-}, 60000);
-
-// Refresh when the visitor returns to the tab.
-document.addEventListener(
-    "visibilitychange",
-    () => {
-        if (!document.hidden) {
-            updateCounter();
-        }
-    }
-);

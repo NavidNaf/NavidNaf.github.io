@@ -49,8 +49,6 @@ h1 { margin: 0 0 18px; font-size: clamp(36px, 4vw, 54px); font-weight: 650; lett
 .report-file-icon svg { width: 23px; height: 23px; }
 .download-intro { margin: 8px 0 12px; color: #d0e1eb; font-size: 12px; }
 .download-panel h2 { margin: 0; font-size: 22px; letter-spacing: -.025em; }
-.download-counter { display: inline-block; margin: 0; padding: 3px 10px; border: 1px solid #ffffff24; border-radius: 20px; background: #ffffff0c; color: #d0e1eb; font-size: 11px; }
-#download-count { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 input { width: 100%; min-height: 44px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid #d4dfe7; border-radius: 8px; background: #fbfcfd; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4; }
 input::placeholder { color: #647582; opacity: 1; }
